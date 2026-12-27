@@ -3027,5 +3027,34 @@ connectors|how much|||كم||`.trim().split('\n');
     // Boot
     updateHomeUI();
   </script>
+  <style>
+  #home-screen { position: relative; }
+  .side-words { display: none; position: absolute; top: 24px; width: 160px; flex-direction: column; gap: 12px; }
+  @media (min-width: 900px) { .side-words { display: flex; } }
+  .side-card { background: var(--glass); border: 1.5px solid var(--glass-border); border-radius: 16px; padding: 8px; text-align: center; }
+  .side-card b { display: block; font-size: 18px; color: var(--gold); }
+  .side-card span { font-size: 14px; font-weight: 800; }
+</style>
+<script>
+(function () {
+  const home = document.getElementById('home-screen');
+  const boxes = [['fr', 'right'], ['en', 'left']].map(([lang, side]) => {
+    const box = document.createElement('div');
+    box.className = 'side-words';
+    box.style[side] = '20px';
+    home.appendChild(box);
+    return { lang, box };
+  });
+  function refresh() {
+    boxes.forEach(({ lang, box }) => {
+      box.innerHTML = shuffle(WORDS_BY_LANG[lang]).slice(0, 4).map(w =>
+        `<div class="side-card"><b class="fr">${escHtml(w.def || w.fr)}</b><span>${escHtml(w.ar)}</span></div>`
+      ).join('');
+    });
+  }
+  refresh();
+  setInterval(refresh, 6000);
+})();
+</script>
 </body>
 </html>
